@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://cpjr8yl2yentc" path="res://graphics/tilesets/soil.png" id="1_b2cq8"]
 [ext_resource type="Texture2D" uid="uid://b1cmu3aai85qc" path="res://graphics/tilesets/grass.png" id="1_bovvr"]
+[ext_resource type="Script" uid="uid://8e4xx2ujtvll" path="res://scenes/levels/level.gd" id="1_urvlt"]
 [ext_resource type="PackedScene" uid="uid://b0mnopqlx5dix" path="res://scenes/characters/player.tscn" id="2_b2cq8"]
 [ext_resource type="Texture2D" uid="uid://bhd33vu4qpbph" path="res://graphics/tilesets/water.png" id="3_xb4v1"]
+[ext_resource type="Texture2D" uid="uid://vrdy2gp08qay" path="res://graphics/tilesets/soil_water.png" id="5_d4w6o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_urvlt"]
 texture = ExtResource("3_xb4v1")
@@ -800,7 +802,17 @@ terrain_set_0/terrain_0/name = "Soil"
 terrain_set_0/terrain_0/color = Color(0.22201687, 0.3703468, 0.68122685, 1)
 sources/0 = SubResource("TileSetAtlasSource_xb4v1")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mbbpy"]
+texture = ExtResource("5_d4w6o")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_1jk2r"]
+sources/0 = SubResource("TileSetAtlasSource_mbbpy")
+
 [node name="Level" type="Node2D" unique_id=1886041721]
+script = ExtResource("1_urvlt")
 
 [node name="Layers" type="Node2D" parent="." unique_id=345954933]
 
@@ -816,8 +828,13 @@ tile_set = SubResource("TileSet_13oxo")
 tile_map_data = PackedByteArray("AAASABYAAAACAAIAAAASABUAAAACAAAAAAARABYAAAABAAIAAAARABUAAAABAAAAAAAQABYAAAABAAIAAAAQABUAAAABAAAAAAAPABYAAAABAAIAAAAPABUAAAABAAAAAAAOABYAAAAAAAIAAAAOABUAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_4q2yf")
 
+[node name="SoilWaterLayer" type="TileMapLayer" parent="Layers" unique_id=1552193113]
+tile_set = SubResource("TileSet_1jk2r")
+
 [node name="Objects" type="Node2D" parent="." unique_id=333113256]
 y_sort_enabled = true
 
 [node name="Player" parent="Objects" unique_id=580841859 instance=ExtResource("2_b2cq8")]
 position = Vector2(186, 342)
+
+[connection signal="tool_use" from="Objects/Player" to="." method="_on_player_tool_use"]

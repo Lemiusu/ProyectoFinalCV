@@ -1,10 +1,13 @@
 extends CharacterBody2D
 
 var direction: Vector2
+var last_direction: Vector2
 var speed := 50
-var current_tool: Enum.Tool 
+var current_tool: Enum.Tool = Enum.Tool.WATER
 var current_seed: Enum.Seed 
 var can_move: bool=true
+
+signal tool_use(tool: Enum.Tool, pos: Vector2)
 
 @onready var move_state_machine = $Animation/AnimationTree.get("parameters/MoveStateMachine/playback")
 @onready var tool_state_machine = $Animation/AnimationTree.get("parameters/ToolStateMachine/playback")
@@ -14,6 +17,9 @@ func _physics_process(delta: float) -> void:
 		get_basic_input()
 		move()
 		animate()
+	
+	if direction:
+		last_direction = direction
 	
 
 func get_basic_input():
@@ -26,6 +32,7 @@ func get_basic_input():
 	if Input.is_action_just_pressed("action"):
 		tool_state_machine.travel(Data.TOOL_STATE_ANIMATIONS[current_tool])
 		$Animation/AnimationTree.set("parameters/ToolOneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+		tool_use.emit(current_tool,position)
 
 func move():
 	direction = Input.get_vector("left", "right", "up", "down")
@@ -45,7 +52,7 @@ func animate():
 		move_state_machine.travel('Idle')
 
 func tool_use_emit():
-	print('tool')
+	tool_use.emit(current_tool, position + last_direction * 16 + Vector2(0,4))
  
 
 

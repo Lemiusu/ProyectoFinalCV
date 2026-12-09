@@ -1542,7 +1542,7 @@ transitions = ["Axe", "Hoe", SubResource("AnimationNodeStateMachineTransition_n7
 graph_offset = Vector2(-293, -115)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_inhyd"]
-graph_offset = Vector2(-125.76872, 12.073217)
+graph_offset = Vector2(0, -431)
 nodes/output/position = Vector2(832, -192)
 nodes/ToolStateMachine/node = SubResource("AnimationNodeStateMachine_w5sjy")
 nodes/ToolStateMachine/position = Vector2(320, 96)
@@ -1561,7 +1561,7 @@ script = ExtResource("2_76oj4")
 texture = ExtResource("3_6eyoc")
 hframes = 33
 vframes = 4
-frame = 1
+frame = 113
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1723473738]
 shape = SubResource("CapsuleShape2D_atpat")
