@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://vrdy2gp08qay" path="res://graphics/tilesets/soil_water.png" id="5_d4w6o"]
 [ext_resource type="Texture2D" uid="uid://cwbhys0nypuq" path="res://graphics/tilesets/roof.png" id="6_mbbpy"]
 [ext_resource type="PackedScene" uid="uid://d2530w2lrixv4" path="res://scenes/Objects/tree.tscn" id="8_ouxo3"]
+[ext_resource type="PackedScene" uid="uid://vem02mh7silc" path="res://scenes/Objects/simple_object.tscn" id="9_icy5c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_urvlt"]
 texture = ExtResource("3_xb4v1")
@@ -876,5 +877,79 @@ position = Vector2(186, 342)
 
 [node name="Tree" parent="Objects" unique_id=1193551700 instance=ExtResource("8_ouxo3")]
 position = Vector2(63, 307)
+
+[node name="SimpleObject" parent="." unique_id=688104309 instance=ExtResource("9_icy5c")]
+position = Vector2(-19, 357)
+
+[node name="SimpleObject2" parent="." unique_id=1798117899 instance=ExtResource("9_icy5c")]
+position = Vector2(182, 269)
+size = 3
+random = false
+
+[node name="SimpleObject3" parent="." unique_id=750170258 instance=ExtResource("9_icy5c")]
+position = Vector2(344, 308)
+
+[node name="SimpleObject4" parent="." unique_id=1149656017 instance=ExtResource("9_icy5c")]
+position = Vector2(75, 239)
+size = 1
+
+[node name="SimpleObject5" parent="." unique_id=738157590 instance=ExtResource("9_icy5c")]
+position = Vector2(273, 427)
+size = 1
+random = false
+
+[node name="SimpleObject6" parent="." unique_id=1727975880 instance=ExtResource("9_icy5c")]
+position = Vector2(63, 447)
+size = 3
+random = false
+
+[node name="SimpleObject7" parent="." unique_id=2027612333 instance=ExtResource("9_icy5c")]
+position = Vector2(75, 459)
+size = 1
+
+[node name="SimpleObject8" parent="." unique_id=742669485 instance=ExtResource("9_icy5c")]
+position = Vector2(2, 374)
+size = 1
+
+[node name="SimpleObject9" parent="." unique_id=898254938 instance=ExtResource("9_icy5c")]
+position = Vector2(6, 250)
+size = 3
+random = false
+
+[node name="SimpleObject10" parent="." unique_id=1356378217 instance=ExtResource("9_icy5c")]
+position = Vector2(-10, 273)
+
+[node name="SimpleObject11" parent="." unique_id=1439475612 instance=ExtResource("9_icy5c")]
+position = Vector2(277, 258)
+
+[node name="SimpleObject12" parent="." unique_id=388991959 instance=ExtResource("9_icy5c")]
+position = Vector2(264, 278)
+
+[node name="SimpleObject13" parent="." unique_id=793091788 instance=ExtResource("9_icy5c")]
+position = Vector2(353, 365)
+
+[node name="SimpleObject14" parent="." unique_id=1598360185 instance=ExtResource("9_icy5c")]
+position = Vector2(358, 380)
+
+[node name="SimpleObject15" parent="." unique_id=2105320941 instance=ExtResource("9_icy5c")]
+position = Vector2(373, 445)
+size = 1
+
+[node name="SimpleObject16" parent="." unique_id=757345093 instance=ExtResource("9_icy5c")]
+position = Vector2(345, 430)
+
+[node name="SimpleObject17" parent="." unique_id=1411132824 instance=ExtResource("9_icy5c")]
+position = Vector2(236, 396)
+size = 3
+
+[node name="SimpleObject18" parent="." unique_id=3856871 instance=ExtResource("9_icy5c")]
+position = Vector2(-34, 417)
+
+[node name="SimpleObject19" parent="." unique_id=1755834081 instance=ExtResource("9_icy5c")]
+position = Vector2(113, 323)
+
+[node name="SimpleObject20" parent="." unique_id=1966622543 instance=ExtResource("9_icy5c")]
+position = Vector2(344, 247)
+size = 1
 
 [connection signal="tool_use" from="Objects/Player" to="." method="_on_player_tool_use"]
