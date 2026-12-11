@@ -42,6 +42,7 @@ const PLANT_DATA = {
 		'death_max': 3,
 		'reward': Enum.Item.WHEAT}}
 const MACHINE_UPGRADE_COST = {
+	Enum.Machine.DELETE: {},
 	Enum.Machine.SPRINKLER: {
 		'name': 'Sprinkler',
 		'cost' :{Enum.Item.TOMATO: 30, Enum.Item.WHEAT: 20},
@@ -61,6 +62,7 @@ const HOUSE_COST = {
 	1: {Enum.Item.WOOD: 30, Enum.Item.APPLE: 20},
 	2: {Enum.Item.WOOD: 40, Enum.Item.APPLE: 30}}
 const STYLE_UPGRADES = {
+	Enum.Style.BASIC: {},
 	Enum.Style.COWBOY: {
 		'name': 'Cowboy',
 		'cost':{Enum.Item.WOOD: 8, Enum.Item.CORN: 6},
@@ -94,3 +96,23 @@ const TOOL_STATE_ANIMATIONS = {
 	Enum.Tool.FISH: 'Fish',
 	Enum.Tool.SEED: 'Seed',
 	}
+
+var forecast_rain: bool
+var unlocked_styles: Array = [Enum.Style.BASIC, Enum.Style.ENGLISH]
+var unlocked_machines: Array = [Enum.Machine.DELETE, Enum.Machine.SPRINKLER, Enum.Machine.FISHER, Enum.Machine.SCARECROW]
+var shop_connection = {
+	Enum.Shop.HAT: {'tracker': unlocked_styles, 'all': STYLE_UPGRADES.keys()},
+	Enum.Shop.MAIN: {'tracker': unlocked_machines, 'all': MACHINE_UPGRADE_COST.keys()},
+}
+var items = {
+	Enum.Item.WOOD: 9,
+	Enum.Item.APPLE: 8,
+	Enum.Item.FISH: 6,
+	Enum.Item.CORN: 9,
+	Enum.Item.WHEAT: 5,
+	Enum.Item.PUMPKIN: 7,
+	Enum.Item.TOMATO: 4}
+
+func change_item(item: Enum.Item, amount: int = 1, auto_hide: bool = true):
+	items[item] += amount
+	get_tree().get_first_node_in_group("ResourceUI").reveal(auto_hide)

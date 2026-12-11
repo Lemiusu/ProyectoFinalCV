@@ -1,21 +1,24 @@
-[gd_scene format=3 uid="uid://vem02mh7silc"]
+[gd_scene load_steps=4 format=3 uid="uid://vem02mh7silc"]
 
-[ext_resource type="Texture2D" uid="uid://bxsysay51a72s" path="res://graphics/tilesets/decoration.png" id="1_1ge7f"]
-[ext_resource type="Script" uid="uid://mqjpgjy06piq" path="res://scenes/Objects/simple_object.gd" id="1_ewhpq"]
+[ext_resource type="Texture2D" uid="uid://bxsysay51a72s" path="res://graphics/tilesets/decoration.png" id="1_jad2w"]
+[ext_resource type="Script" uid="uid://db6eht15me8uk" path="res://scenes/objects/simple_object.gd" id="1_n4sul"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_13oxo"]
-size = Vector2(10, 5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4sul"]
+size = Vector2(10, 4)
 
-[node name="SimpleObject" type="StaticBody2D" unique_id=688104309]
-script = ExtResource("1_ewhpq")
+[node name="SimpleObject" type="StaticBody2D"]
+z_index = -1
+collision_mask = 0
+script = ExtResource("1_n4sul")
+style = 1
 random = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1858117683]
-scale = Vector2(1.0027865, 1.0123023)
-texture = ExtResource("1_1ge7f")
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_jad2w")
 hframes = 4
 vframes = 2
-frame = 3
+frame = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=207550080]
-shape = SubResource("RectangleShape2D_13oxo")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_n4sul")
+disabled = true

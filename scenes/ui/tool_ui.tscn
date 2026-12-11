@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://brl0me0ik87pi"]
+[gd_scene load_steps=2 format=3 uid="uid://brl0me0ik87pi"]
 
-[ext_resource type="Script" uid="uid://2dd7m10jvk0f" path="res://scenes/ui/tool_ui.gd" id="1_440vi"]
+[ext_resource type="Script" uid="uid://b3mvdih2q2xhg" path="res://scenes/ui/tool_ui.gd" id="1_440vi"]
 
-[node name="ToolUI" type="Control" unique_id=301483281]
+[node name="ToolUI" type="Control"]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -13,7 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_440vi")
 
-[node name="ToolContainer" type="HBoxContainer" parent="." unique_id=1507319027]
+[node name="ToolContainer" type="HBoxContainer" parent="."]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 1
 anchors_preset = -1
@@ -28,7 +28,7 @@ offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SeedContainer" type="HBoxContainer" parent="." unique_id=1277935271]
+[node name="SeedContainer" type="HBoxContainer" parent="."]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 1
 anchors_preset = -1
@@ -43,7 +43,7 @@ offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HideTimer" type="Timer" parent="." unique_id=352890946]
+[node name="HideTimer" type="Timer" parent="."]
 one_shot = true
 
 [connection signal="timeout" from="HideTimer" to="." method="_on_hide_timer_timeout"]

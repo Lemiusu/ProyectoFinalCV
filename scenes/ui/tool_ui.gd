@@ -12,28 +12,26 @@ const SEED_TEXTURES = {
 	Enum.Seed.PUMPKIN: preload("res://graphics/icons/pumpkin.png"),
 	Enum.Seed.TOMATO: preload("res://graphics/icons/tomato.png"),
 	Enum.Seed.WHEAT: preload("res://graphics/icons/wheat.png")}
-	
 var tool_texture_scene = preload("res://scenes/ui/tool_ui_texture.tscn")
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	for container in [$ToolContainer, $SeedContainer]:
 		container.hide()
 	texture_setup(Enum.Tool.values(), TOOL_TEXTURES, $ToolContainer)
 	texture_setup(Enum.Seed.values(), SEED_TEXTURES, $SeedContainer)
+	
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func texture_setup(enum_list: Array, textures: Dictionary, container: HBoxContainer):
 	for enum_id in enum_list:
 		var tool_texture = tool_texture_scene.instantiate()
 		tool_texture.setup(enum_id, textures[enum_id])
 		container.add_child(tool_texture)
 
+
 func reveal(tool: bool):
 	$HideTimer.start()
 	var current_container = $ToolContainer if tool else $SeedContainer
 	var target = get_parent().current_tool if tool else get_parent().current_seed
-	
 	for container in [$ToolContainer, $SeedContainer]:
 		container.hide()
 	current_container.show()

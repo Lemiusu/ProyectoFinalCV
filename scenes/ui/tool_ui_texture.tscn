@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://b2xy54y1oga62"]
+[gd_scene load_steps=3 format=3 uid="uid://b2xy54y1oga62"]
 
 [ext_resource type="Texture2D" uid="uid://btjy01hwoemkf" path="res://graphics/icons/axe.png" id="1_l0pbw"]
-[ext_resource type="Script" uid="uid://d023q1aj0gq5t" path="res://scenes/ui/tool_ui_texture.gd" id="1_lwqux"]
+[ext_resource type="Script" uid="uid://bxua6x0uk7qya" path="res://scenes/ui/tool_ui_texture.gd" id="1_lwqux"]
 
-[node name="ToolUITexture" type="Control" unique_id=1036363871]
+[node name="ToolUITexture" type="Control"]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 3
 anchors_preset = 0
@@ -11,7 +11,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 script = ExtResource("1_lwqux")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=808809384]
+[node name="TextureRect" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 1
 anchors_preset = 8
